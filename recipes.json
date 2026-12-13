@@ -1,0 +1,201 @@
+
+{
+  "ingredient_aliases": {
+    "eggs": "egg",
+    "potatoes": "potato",
+    "onions": "onion",
+    "tomatoes": "tomato",
+    "mushrooms": "mushroom",
+    "carrots": "carrot",
+    "cucumbers": "cucumber",
+    "peppers": "bell pepper",
+    "chicken breast": "chicken",
+    "chicken breasts": "chicken",
+    "cloves of garlic": "garlic",
+    "bananas": "banana",
+    "lemons": "lemon"
+  },
+  "recipes": [
+    {
+      "id": 1,
+      "name": "Potato & Egg Skillet",
+      "servings": 2,
+      "ingredients": [
+        {"name": "egg", "quantity": 2, "unit": "pcs"},
+        {"name": "potato", "quantity": 200, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "pcs"},
+        {"name": "oil", "quantity": 2, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Peel and cut the potatoes into small pieces.",
+        "Chop the onion.",
+        "Heat oil in a frying pan and cook the potatoes and onion until soft.",
+        "Add the eggs and cook until ready."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Cheese Omelette",
+      "servings": 2,
+      "ingredients": [
+        {"name": "egg", "quantity": 4, "unit": "pcs"},
+        {"name": "milk", "quantity": 50, "unit": "ml"},
+        {"name": "cheese", "quantity": 50, "unit": "g"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Beat the eggs with milk.",
+        "Melt butter in a frying pan.",
+        "Pour in the egg mixture.",
+        "Add cheese and cook until the omelette is set."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Tomato Pasta",
+      "servings": 2,
+      "ingredients": [
+        {"name": "pasta", "quantity": 200, "unit": "g"},
+        {"name": "tomato", "quantity": 2, "unit": "pcs"},
+        {"name": "garlic", "quantity": 2, "unit": "cloves"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "cheese", "quantity": 30, "unit": "g"}
+      ],
+      "instructions": [
+        "Boil pasta according to its package instructions.",
+        "Chop tomatoes and garlic.",
+        "Heat olive oil and cook the tomatoes and garlic.",
+        "Mix the cooked pasta with the sauce.",
+        "Add grated cheese before serving."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Chicken & Rice",
+      "servings": 2,
+      "ingredients": [
+        {"name": "chicken", "quantity": 250, "unit": "g"},
+        {"name": "rice", "quantity": 150, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "pcs"},
+        {"name": "carrot", "quantity": 1, "unit": "pcs"},
+        {"name": "oil", "quantity": 2, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Wash the rice.",
+        "Cut the chicken, onion and carrot.",
+        "Heat oil and cook the chicken and vegetables.",
+        "Add rice and water.",
+        "Cook until the rice is tender and the chicken is fully cooked."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Banana Pancakes",
+      "servings": 2,
+      "ingredients": [
+        {"name": "flour", "quantity": 150, "unit": "g"},
+        {"name": "milk", "quantity": 150, "unit": "ml"},
+        {"name": "egg", "quantity": 1, "unit": "pcs"},
+        {"name": "banana", "quantity": 1, "unit": "pcs"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Mash the banana in a bowl.",
+        "Add flour, milk and egg.",
+        "Mix until smooth.",
+        "Heat butter in a pan.",
+        "Pour small portions of batter and cook both sides."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Vegetable Stir-Fry",
+      "servings": 2,
+      "ingredients": [
+        {"name": "carrot", "quantity": 1, "unit": "pcs"},
+        {"name": "bell pepper", "quantity": 1, "unit": "pcs"},
+        {"name": "broccoli", "quantity": 150, "unit": "g"},
+        {"name": "soy sauce", "quantity": 2, "unit": "tbsp"},
+        {"name": "oil", "quantity": 1, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Wash and cut all vegetables.",
+        "Heat oil in a frying pan.",
+        "Add the vegetables and stir-fry until tender.",
+        "Add soy sauce and mix well.",
+        "Serve warm."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Mushroom Omelette",
+      "servings": 2,
+      "ingredients": [
+        {"name": "egg", "quantity": 3, "unit": "pcs"},
+        {"name": "mushroom", "quantity": 100, "unit": "g"},
+        {"name": "onion", "quantity": 0.5, "unit": "pcs"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Slice the mushrooms and onion.",
+        "Cook them in butter until soft.",
+        "Beat the eggs and pour them into the pan.",
+        "Cook until the eggs are fully set."
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Fresh Vegetable Salad",
+      "servings": 2,
+      "ingredients": [
+        {"name": "spinach", "quantity": 100, "unit": "g"},
+        {"name": "tomato", "quantity": 2, "unit": "pcs"},
+        {"name": "cucumber", "quantity": 1, "unit": "pcs"},
+        {"name": "lemon", "quantity": 0.5, "unit": "pcs"},
+        {"name": "olive oil", "quantity": 1, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Wash the spinach and vegetables.",
+        "Cut the tomatoes and cucumber.",
+        "Mix everything in a salad bowl.",
+        "Add lemon juice and olive oil.",
+        "Mix and serve."
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Grilled Cheese Sandwich",
+      "servings": 2,
+      "ingredients": [
+        {"name": "bread", "quantity": 4, "unit": "slices"},
+        {"name": "cheese", "quantity": 80, "unit": "g"},
+        {"name": "butter", "quantity": 2, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Place cheese between two slices of bread.",
+        "Spread butter on the outside of each sandwich.",
+        "Heat a frying pan.",
+        "Cook both sides until golden and the cheese melts."
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Creamy Potato Soup",
+      "servings": 2,
+      "ingredients": [
+        {"name": "potato", "quantity": 300, "unit": "g"},
+        {"name": "carrot", "quantity": 1, "unit": "pcs"},
+        {"name": "onion", "quantity": 1, "unit": "pcs"},
+        {"name": "milk", "quantity": 100, "unit": "ml"},
+        {"name": "broth", "quantity": 500, "unit": "ml"}
+      ],
+      "instructions": [
+        "Peel and chop the potatoes, carrot and onion.",
+        "Boil the vegetables in broth until soft.",
+        "Blend the vegetables until smooth.",
+        "Add milk and heat gently.",
+        "Serve warm."
+      ]
+    }
+  ]
+}
