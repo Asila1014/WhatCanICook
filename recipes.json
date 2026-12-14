@@ -192,9 +192,197 @@
       "instructions": [
         "Peel and chop the potatoes, carrot and onion.",
         "Boil the vegetables in broth until soft.",
-        "Blend the vegetables until smooth.",
+       
+"Blend the vegetables until smooth.",
         "Add milk and heat gently.",
         "Serve warm."
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Chicken Pasta",
+      "servings": 2,
+      "ingredients": [
+        {"name": "pasta", "quantity": 200, "unit": "g"},
+        {"name": "chicken", "quantity": 200, "unit": "g"},
+        {"name": "garlic", "quantity": 2, "unit": "cloves"},
+        {"name": "cream", "quantity": 100, "unit": "ml"},
+        {"name": "oil", "quantity": 1, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Boil pasta according to package instructions.",
+        "Cut chicken into small pieces.",
+        "Heat oil and cook the chicken until fully cooked.",
+        "Add garlic and cream.",
+        "Mix with pasta and serve."
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Tomato Egg Toast",
+      "servings": 2,
+      "ingredients": [
+        {"name": "bread", "quantity": 4, "unit": "slices"},
+        {"name": "egg", "quantity": 2, "unit": "pcs"},
+        {"name": "tomato", "quantity": 1, "unit": "pcs"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Toast the bread lightly.",
+        "Chop the tomato.",
+        "Cook the eggs in butter.",
+        "Place eggs and tomato on the toast.",
+        "Serve warm."
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Chicken Vegetable Soup",
+      "servings": 2,
+      "ingredients": [
+        {"name": "chicken", "quantity": 200, "unit": "g"},
+        {"name": "potato", "quantity": 2, "unit": "pcs"},
+        {"name": "carrot", "quantity": 1, "unit": "pcs"},
+        {"name": "onion", "quantity": 1, "unit": "pcs"},
+        {"name": "broth", "quantity": 600, "unit": "ml"}
+      ],
+      "instructions": [
+        "Cut the chicken and vegetables.",
+        "Bring the broth to a boil.",
+        "Add chicken and cook thoroughly.",
+        "Add vegetables and simmer until tender.",
+        "Serve hot."
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Garlic Butter Mushrooms",
+      "servings": 2,
+      "ingredients": [
+        {"name": "mushroom", "quantity": 200, "unit": "g"},
+        {"name": "garlic", "quantity": 2, "unit": "cloves"},
+        {"name": "butter", "quantity": 2, "unit": "tbsp"},
+        {"name": "salt", "quantity": 1, "unit": "pinch"}
+      ],
+      "instructions": [
+        "Clean and slice the mushrooms.",
+        "Melt butter in a frying pan.",
+        "Add garlic and cook briefly.",
+        "Add mushrooms and cook until tender.",
+        "Season with salt and serve."
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Cheese Quesadilla",
+      "servings": 2,
+      "ingredients": [
+        {"name": "tortilla", "quantity": 2, "unit": "pcs"},
+        {"name": "cheese", "quantity": 100, "unit": "g"},
+        {"name": "bell pepper", "quantity": 0.5, "unit": "pcs"},
+        {"name": "oil", "quantity": 1, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Chop the bell pepper.",
+        "Place cheese and pepper on one half of each tortilla.",
+        "Fold the tortillas in half.",
+        "Heat oil in a pan.",
+        "Cook both sides until golden and the cheese melts."
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Carrot Fried Rice",
+      "servings": 2,
+      "ingredients": [
+        {"name": "rice", "quantity": 200, "unit": "g"},
+        {"name": "carrot", "quantity": 1, "unit": "pcs"},
+        {"name": "egg", "quantity": 2, "unit": "pcs"},
+        {"name": "soy sauce", "quantity": 2, "unit": "tbsp"},
+        {"name": "oil", "quantity": 1, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Cook the rice and let it cool slightly.",
+        "Chop the carrot.",
+        "Heat oil and cook the carrot.",
+        "Add eggs and scramble.",
+        "Add rice and soy sauce, then stir-fry."
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Creamy Mushroom Pasta",
+      "servings": 2,
+      "ingredients": [
+        {"name": "pasta", "quantity": 200, "unit": "g"},
+        {"name": "mushroom", "quantity": 150, "unit": "g"},
+        {"name": "cream", "quantity": 100, "unit": "ml"},
+        {"name": "garlic", "quantity": 2, "unit": "cloves"},
+        {"name": "cheese", "quantity": 30, "unit": "g"}
+      ],
+      "instructions": [
+        "Boil the pasta according to package instructions.",
+        "Slice the mushrooms and chop the garlic.",
+        "Cook mushrooms and garlic in a pan.",
+        "Add cream and simmer gently.",
+        "Mix with pasta and top with cheese."
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Banana Oat Pancakes",
+      "servings": 2,
+      "ingredients": [
+        {"name": "banana", "quantity": 1, "unit": "pcs"},
+        {"name": "egg", "quantity": 2, "unit": "pcs"},
+        {"name": "oats", "quantity": 100, "unit": "g"},
+        {"name": "milk", "quantity": 50, "unit": "ml"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Mash the banana in a bowl.",
+        "Add eggs, oats and milk.",
+        "Mix until combined.",
+        "Heat butter in a pan.",
+        "Cook small pancakes on both sides."
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Chicken Sandwich",
+      "servings": 2,
+      "ingredients": [
+        {"name": "bread", "quantity": 4, "unit": "slices"},
+        {"name": "chicken", "quantity": 200, "unit": "g"},
+        {"name": "tomato", "quantity": 1, "unit": "pcs"},
+        {"name": "cucumber", "quantity": 0.5, "unit": "pcs"},
+        {"name": "mayonnaise", "quantity": 2, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Cook the chicken thoroughly and slice it.",
+        "Slice the tomato and cucumber.",
+        "Spread mayonnaise on the bread.",
+        "Add chicken and vegetables.",
+        "Close the sandwiches and serve."
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Vegetable Fried Noodles",
+      "servings": 2,
+      "ingredients": [
+        {"name": "noodles", "quantity": 200, "unit": "g"},
+        {"name": "carrot", "quantity": 1, "unit": "pcs"},
+        {"name": "bell pepper", "quantity": 1, "unit": "pcs"},
+        {"name": "soy sauce", "quantity": 2, "unit": "tbsp"},
+        {"name": "oil", "quantity": 1, "unit": "tbsp"}
+      ],
+      "instructions": [
+        "Cook the noodles according to package instructions.",
+        "Slice the carrot and bell pepper.",
+        "Heat oil in a pan and cook the vegetables.",
+        "Add noodles and soy sauce.",
+        "Stir-fry and serve warm."
       ]
     }
   ]

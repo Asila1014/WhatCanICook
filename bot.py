@@ -29,7 +29,7 @@ from recipe_engine import (
     scale_recipe,
     make_detailed_shopping_list
 )
-from database import init_db
+from database import init_db, save_recipe, get_saved_recipes, remove_saved_recipe
 
 from community import (
     submit_dish,
@@ -490,9 +490,19 @@ async def choose_servings(update, context):
 
     scaled = scale_recipe(recipe, servings)
 
+    context.user_data["selected_recipe"] = recipe
+    context.user_data["stage"] = "recipe_displayed"
+
+    save_button = InlineKeyboardMarkup([
+        [InlineKeyboardButton(
+            "❤️ Save Recipe",
+            callback_data=f"save_recipe_{recipe['id']}"
+        )]
+    ])
+
     await update.message.reply_text(
         format_recipe(scaled),
-        reply_markup=keyboard
+        reply_markup=save_button
     )
 
     context.user_data.clear()
@@ -637,6 +647,7 @@ async def show_top_dishes(update, context):
         reply_markup=keyboard
     )
 
+
 # Receive the dish description and publish the post
 async def handle_community_description(update, context):
 
@@ -652,8 +663,6 @@ async def handle_community_description(update, context):
         return
 
     user = update.effective_user
-
-    
     dish_name = context.user_data["community_dish_name"]
 
     result = submit_dish(
@@ -681,32 +690,93 @@ async def handle_community_description(update, context):
         )
 
 
-    context.user_data.clear()
-
-    if result["success"]:
-        await update.message.reply_text(
-            "🎉 Your dish has been shared with the community!\n\n"
-            f"🍽️ Dish: {context.user_data.get('community_dish_name', 'Your dish')}\n"
-            f"🆔 Post ID: {result['post_id']}\n\n"
-            "Other users can now discover and rate your dish!",
-            reply_markup=keyboard
-        )
-    else:
-        await update.message.reply_text(
-            result["message"],
-            reply_markup=keyboard
-        )
-
 # Handle menu buttons and conversation messages
 
 async def handle_menu(update, context):
 
     choice = update.message.text.strip()
 
-    # Check which conversation is currently active
+    menu_buttons = [
+        "🥕 Find Recipes",
+        "🛒 Shopping List",
+        "♻️ Use Soon",
+        "📖 My Recipes",
+        "📸 Share My Dish",
+        "👀 Explore Dishes",
+        "🏆 Top Rated Dishes"
+    ]
+
+    # If a menu button is selected, start a new action
+    if choice in menu_buttons:
+        context.user_data.clear()
+
+        if choice == "🥕 Find Recipes":
+            context.user_data["stage"] = "ingredients"
+            await update.message.reply_text(
+                "🥕 What ingredients do you have at home?\n\n"
+                "Enter them separated by commas.\n\n"
+                "Example: eggs, potatoes, onions"
+            )
+            return
+
+        elif choice == "🛒 Shopping List":
+            context.user_data["stage"] = "shopping_ingredients"
+            await update.message.reply_text(
+                "🛒 Let's create your shopping list!\n\n"
+                "First, tell me which ingredients you already have.\n\n"
+                "Example: eggs, potatoes, onions"
+            )
+            return
+
+        elif choice == "♻️ Use Soon":
+            context.user_data["stage"] = "use_soon_ingredients"
+            await update.message.reply_text(
+                "♻️ Let's reduce food waste!\n\n"
+                "Enter all ingredients you currently have.\n\n"
+                "Example: eggs, potatoes, spinach, tomatoes"
+            )
+            return
+
+        elif choice == "📖 My Recipes":
+            saved = get_saved_recipes(update.effective_user.id)
+
+            if not saved:
+                await update.message.reply_text(
+                    "📖 You haven't saved any recipes yet.\n\n"
+                    "Find a recipe and save your favorites!"
+                )
+                return
+
+            recipes = load_recipe_data()["recipes"]
+            saved_ids = [row["recipe_id"] for row in saved]
+
+            for recipe in recipes:
+                if recipe["id"] in saved_ids:
+                    await update.message.reply_text(
+                        f"❤️ {recipe['name']}\n"
+                        f"Recipe ID: {recipe['id']}"
+                    )
+            return
+
+        elif choice == "📸 Share My Dish":
+            context.user_data["stage"] = "community_photo"
+            await update.message.reply_text(
+                "📸 What did you cook today?\n\n"
+                "Send me a photo of your dish!"
+            )
+            return
+
+        elif choice == "👀 Explore Dishes":
+            await show_community_dishes(update, context)
+            return
+
+        elif choice == "🏆 Top Rated Dishes":
+            await show_top_dishes(update, context)
+            return
+
+    # Continue the active conversation
     stage = context.user_data.get("stage")
 
-    # Cooking Community conversation
     if stage == "community_dish_name":
         await handle_community_dish_name(update, context)
         return
@@ -715,7 +785,6 @@ async def handle_menu(update, context):
         await handle_community_description(update, context)
         return
 
-    # SHOPPING LIST CONVERSATION
     if stage == "shopping_ingredients":
         await handle_shopping_ingredients(update, context)
         return
@@ -724,12 +793,10 @@ async def handle_menu(update, context):
         await handle_shopping_selection(update, context)
         return
 
-    # USE SOON CONVERSATION
     if stage in ("use_soon_ingredients", "use_soon_select"):
         await handle_use_soon(update, context)
         return
 
-    # RECIPE CONVERSATION
     if stage == "ingredients":
         await handle_ingredients(update, context)
         return
@@ -742,149 +809,30 @@ async def handle_menu(update, context):
         await choose_servings(update, context)
         return
 
-    # MAIN MENU
-    if choice == "🥕 Find Recipes":
+    await update.message.reply_text(
+        "Please select an option from the menu.",
+        reply_markup=keyboard
+    )
+# Save a recipe when the button is pressed
+async def handle_save_recipe(update, context):
 
-        context.user_data.clear()
-        context.user_data["stage"] = "ingredients"
+    query = update.callback_query
+    await query.answer()
 
-        await update.message.reply_text(
-            "🥕 What ingredients do you have at home?\n\n"
-            "Enter ingredients separated by commas.\n\n"
-            "Example: eggs, potatoes, onions"
+    recipe_id = int(query.data.replace("save_recipe_", ""))
+    user_id = query.from_user.id
+
+    success = save_recipe(user_id, recipe_id)
+
+    if success:
+        await query.message.reply_text(
+            "❤️ Recipe saved successfully!\n\n"
+            "You can find it in 📖 My Recipes."
         )
-
-    elif choice == "🛒 Shopping List":
-
-        context.user_data.clear()
-        context.user_data["stage"] = "shopping_ingredients"
-
-        await update.message.reply_text(
-            "🛒 Let's create your shopping list!\n\n"
-            "First, tell me which ingredients you already have.\n\n"
-            "Example: eggs, potatoes, onions"
-        )
-
-    elif choice == "♻️ Use Soon":
-
-        context.user_data.clear()
-        context.user_data["stage"] = "use_soon_ingredients"
-
-        await update.message.reply_text(
-            "♻️ Let's reduce food waste!\n\n"
-            "Enter all ingredients you currently have.\n\n"
-            "Example: eggs, potatoes, spinach, tomatoes"
-        )
-
-    elif choice == "📖 My Recipes":
-
-        await update.message.reply_text(
-            "📖 Your saved recipes will appear here."
-        )
-
-    
-    elif choice == "📸 Share My Dish":
-
-        context.user_data.clear()
-        context.user_data["stage"] = "community_photo"
-
-        await update.message.reply_text(
-            "📸 What did you cook today?\n\n"
-            "Send me a photo of your dish!"
-        )
-
-    elif choice == "👀 Explore Dishes":
-
-        await show_community_dishes(update, context)
-
-    elif choice == "🏆 Top Rated Dishes":
-
-        await show_top_dishes(update, context)
-
-
     else:
-
-        await update.message.reply_text(
-            "Please select an option from the menu.",
-            reply_markup=keyboard
+        await query.message.reply_text(
+            "ℹ️ This recipe is already in your saved recipes."
         )
-
-    # Continue an existing conversation first
-    stage = context.user_data.get("stage")
-
-    if stage == "ingredients":
-        await handle_ingredients(update, context)
-        return
-
-    if stage == "choose_recipe":
-        await choose_recipe(update, context)
-        return
-
-    if stage == "servings":
-        await choose_servings(update, context)
-        return
-
-    # Start a new menu action
-    if choice == "🥕 Find Recipes":
-
-        context.user_data["stage"] = "ingredients"
-
-        await update.message.reply_text(
-            "🥕 What ingredients do you have at home?\n\n"
-            "Enter them separated by commas.\n\n"
-            "Example: eggs, potatoes, onions"
-        )
-
-    
-    elif choice == "🛒 Shopping List":
-
-        context.user_data.clear()
-        context.user_data["stage"] = "shopping_ingredients"
-
-        await update.message.reply_text(
-            "🛒 Let's create your shopping list!\n\n"
-            "First, tell me which ingredients you already have.\n\n"
-            "Example: eggs, potatoes, onions"
-        )
-
-    elif choice == "♻️ Use Soon":
-
-        context.user_data.clear()
-        context.user_data["stage"] = "use_soon_ingredients"
-
-        await update.message.reply_text(
-            "♻️ Let's reduce food waste!\n\n"
-            "Enter all ingredients you currently have.\n\n"
-            "Example: eggs, potatoes, spinach, tomatoes"
-        )
-
-    elif choice == "📖 My Recipes":
-        await update.message.reply_text(
-            "📖 Your saved recipes feature will be added later."
-        )
-
-    elif choice == "📸 Share My Dish":
-        await update.message.reply_text(
-            "📸 Send me a photo of the meal you cooked today!"
-        )
-
-    elif choice == "👀 Explore Dishes":
-        await update.message.reply_text(
-            "👀 Community dishes will appear here."
-        )
-
-    elif choice == "🏆 Top Rated Dishes":
-        await update.message.reply_text(
-            "🏆 Top-rated dishes will appear here."
-        )
-
-    else:
-        await update.message.reply_text(
-            "Please select an option from the menu.",
-            reply_markup=keyboard
-        )
-
-
 # Main function
 def main():
 
@@ -910,7 +858,13 @@ def main():
             pattern=r"^rate:\d+:[1-5]$"
         )
     )
-
+    # Handle saved recipe buttons
+    app.add_handler(
+        CallbackQueryHandler(
+            handle_save_recipe,
+            pattern=r"^save_recipe_\d+$"
+        )
+    )
     app.add_handler(
         MessageHandler(
             filters.TEXT & ~filters.COMMAND,

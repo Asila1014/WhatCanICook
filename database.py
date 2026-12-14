@@ -54,7 +54,16 @@ def init_db():
 
         connection.commit()
 
-
+        # Store users' saved recipes
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS saved_recipes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                recipe_id INTEGER NOT NULL,
+                saved_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE(user_id, recipe_id)
+            )
+        """)
 # Add a new food post
 def create_post(user_id, username, dish_name, description, photo_file_id):
 
@@ -200,3 +209,46 @@ def get_top_posts(limit=10):
         """, (limit,)).fetchall()
 
         return [dict(post) for post in posts]
+# Save a recipe for a user
+def save_recipe(user_id, recipe_id):
+    with get_connection() as connection:
+        try:
+            connection.execute(
+                """
+                INSERT INTO saved_recipes (user_id, recipe_id)
+                VALUES (?, ?)
+                """,
+                (user_id, recipe_id)
+            )
+            connection.commit()
+            return True
+        except Exception:
+            return False
+
+
+# Get all saved recipes for a user
+def get_saved_recipes(user_id):
+    with get_connection() as connection:
+        return connection.execute(
+            """
+            SELECT recipe_id
+            FROM saved_recipes
+            WHERE user_id = ?
+            ORDER BY saved_at DESC
+            """,
+            (user_id,)
+        ).fetchall()
+
+
+# Remove a saved recipe
+def remove_saved_recipe(user_id, recipe_id):
+    with get_connection() as connection:
+        cursor = connection.execute(
+            """
+            DELETE FROM saved_recipes
+            WHERE user_id = ? AND recipe_id = ?
+            """,
+            (user_id, recipe_id)
+        )
+        connection.commit()
+        return cursor.rowcount > 0
