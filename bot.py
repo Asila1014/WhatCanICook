@@ -88,6 +88,26 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         reply_markup=keyboard
     )
 
+# Help command
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+
+    help_message = (
+        "🍳 What Can I Cook? — Help Center\n\n"
+        "🥕 Find Recipes — Find meals using your available ingredients.\n\n"
+        "🛒 Shopping List — Create a list of missing ingredients.\n\n"
+        "♻️ Use Soon — Prioritize ingredients before they expire.\n\n"
+        "❤️ My Recipes — View your saved recipes.\n\n"
+        "📸 Share My Dish — Share photos of your homemade meals.\n\n"
+        "👀 Explore Dishes — Discover dishes shared by the community.\n\n"
+        "🏆 Top Rated Dishes — See the community's favorite dishes.\n\n"
+        "Choose an option from the menu to get started! ❤️"
+    )
+
+    await update.message.reply_text(
+        help_message,
+        reply_markup=keyboard
+    )
+
 
 # Display recipe instructions and quantities
 def format_recipe(recipe):
@@ -833,6 +853,73 @@ async def handle_save_recipe(update, context):
         await query.message.reply_text(
             "ℹ️ This recipe is already in your saved recipes."
         )
+         # Shopping command
+async def shopping_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    context.user_data["stage"] = "shopping_ingredients"
+    await update.message.reply_text(
+        "🛒 Enter the ingredients you have, separated by commas:"
+    )
+    # Recipes command
+async def recipes_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    context.user_data["stage"] = "ingredients"
+    await update.message.reply_text(
+        "🥕 Enter the ingredients you have, separated by commas:"
+    )
+    # Use Soon command
+async def use_soon_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    context.user_data["stage"] = "use_soon_ingredients"
+    await update.message.reply_text(
+        "♻️ Enter the ingredients you want to use soon, separated by commas:"
+    )
+    # My Recipes command
+async def my_recipes_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    saved = get_saved_recipes(update.effective_user.id)
+
+    if not saved:
+        await update.message.reply_text(
+            "📖 You haven't saved any recipes yet.\n\n"
+            "Find a recipe and save your favorites!"
+        )
+        return
+
+    recipes = load_recipe_data()["recipes"]
+    saved_ids = [row["recipe_id"] for row in saved]
+
+    for recipe in recipes:
+        if recipe["id"] in saved_ids:
+            await update.message.reply_text(
+                f"❤️ {recipe['name']}\n"
+                f"Recipe ID: {recipe['id']}"
+            )
+            # Share Dish command
+async def share_dish_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    context.user_data["stage"] = "community_photo"
+    await update.message.reply_text(
+        "📸 Send a photo of the dish you cooked today!"
+    )
+    # Explore command
+async def explore_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    dishes = get_community_feed()
+
+    if not dishes:
+        await update.message.reply_text(
+            "👀 No dishes shared yet. Be the first to share one!"
+        )
+        return
+
+    for dish in dishes:
+        await update.message.reply_text(format_dish(dish))
+        # Top Rated command
+async def top_rated_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    leaderboard = get_leaderboard()
+
+    if not leaderboard:
+        await update.message.reply_text(
+            "🏆 No rated dishes yet. Be the first to share a dish!"
+        )
+        return
+
+    await update.message.reply_text(format_leaderboard(leaderboard))
 # Main function
 def main():
 
@@ -842,7 +929,14 @@ def main():
     app = ApplicationBuilder().token(BOT_TOKEN).build()
 
     app.add_handler(CommandHandler("start", start))
-
+    app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(CommandHandler("recipes", recipes_command))
+    app.add_handler(CommandHandler("shopping", shopping_command))
+    app.add_handler(CommandHandler("use_soon", use_soon_command))
+    app.add_handler(CommandHandler("my_recipes", my_recipes_command))
+    app.add_handler(CommandHandler("share_dish", share_dish_command))
+    app.add_handler(CommandHandler("explore", explore_command))
+    app.add_handler(CommandHandler("top_rated", top_rated_command))
     # Receive food photos
     app.add_handler(
         MessageHandler(
